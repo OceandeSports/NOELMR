@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Gazette des Foulées — Édition spéciale Noël</title>
+  <meta name="description" content="Un journal rien que pour toi : des courses partout en France, du 10 km au marathon. Tourne les pages… mais garde un œil dessus.">
+  <meta name="theme-color" content="#0b0705">
+  <meta property="og:title" content="La Gazette des Foulées — Édition spéciale Noël">
+  <meta property="og:description" content="Un journal rien que pour toi. Tourne les pages… mais garde un œil dessus.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143a2a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23e1bd68' font-family='Georgia,serif' font-style='italic'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Table en bois, lumière, accessoires -->
+  <div id="scene" aria-hidden="true">
+    <div id="lamp"></div>
+    <div id="bokeh"></div>
+    <div id="props">
+      <svg id="cup" viewBox="0 0 220 220">
+        <defs>
+          <radialGradient id="g-sauc" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#f1ede3"/><stop offset=".7" stop-color="#b9b3a6"/><stop offset="1" stop-color="#7d786d"/></radialGradient>
+          <radialGradient id="g-cup" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fbf8f0"/><stop offset="1" stop-color="#cfc9bb"/></radialGradient>
+          <radialGradient id="g-cof" cx=".4" cy=".38" r=".75"><stop offset="0" stop-color="#7a4d2d"/><stop offset=".55" stop-color="#3f2515"/><stop offset="1" stop-color="#1c0f08"/></radialGradient>
+        </defs>
+        <circle cx="110" cy="112" r="104" fill="rgba(0,0,0,.35)" transform="translate(6 10)"/>
+        <circle cx="110" cy="110" r="104" fill="url(#g-sauc)"/>
+        <circle cx="110" cy="110" r="86" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/>
+        <path d="M166 96 q40 2 40 22 q0 20 -38 20" fill="none" stroke="#e4dfd2" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="104" cy="108" r="68" fill="url(#g-cup)"/>
+        <circle cx="104" cy="108" r="58" fill="url(#g-cof)"/>
+        <ellipse cx="86" cy="90" rx="24" ry="11" fill="#fff" opacity=".13" transform="rotate(-28 86 90)"/>
+        <g transform="rotate(-24 120 176)"><ellipse cx="126" cy="186" rx="11" ry="7" fill="#d5d0c4"/><rect x="123" y="132" width="5" height="54" rx="2.5" fill="#cfc9bd"/></g>
+      </svg>
+      <svg id="pencil" viewBox="0 0 300 22"><rect x="40" y="2" width="250" height="18" rx="3" fill="#caa44a"/><rect x="40" y="2" width="250" height="5" fill="#e3c571"/><rect x="40" y="15" width="250" height="5" fill="#a98530"/><polygon points="40,2 6,11 40,20" fill="#e8d3a2"/><polygon points="14,8 6,11 14,14" fill="#2a2018"/><rect x="262" y="2" width="12" height="18" fill="#b8b4aa"/><rect x="274" y="2" width="16" height="18" rx="3" fill="#c9494a"/></svg>
+      <svg id="sprig" viewBox="0 0 320 200"></svg>
+    </div>
+  </div>
+
+  <!-- Le journal -->
+  <main id="stage" aria-label="La Gazette des Foulées">
+    <div id="tilt"><div id="book"></div></div>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <p id="hint">Touche le journal pour l’ouvrir</p>
+
+  <nav id="nav" aria-label="Pages">
+    <button id="prev" type="button" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <span id="pageno">—</span>
+    <button id="next" type="button" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+
+  <button id="snd" type="button" aria-label="Activer ou couper le son" aria-pressed="true">
+    <svg viewBox="0 0 24 24" class="on"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.6 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" class="off"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+
+  <div id="caption" role="status" aria-live="polite">
+    <h3>Cette page s’est envolée.</h3>
+    <p>Elle t’attend dans l’enveloppe.</p>
+  </div>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:20px Georgia,serif;color:#f3e9cf">Cette gazette a besoin de JavaScript pour tourner ses pages. Active-le, et reviens !</p></noscript>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
